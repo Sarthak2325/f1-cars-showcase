@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+    /* F1 Dark Theme - single mode */
+    --background: 0.07 0 0;
+    --foreground: 0.97 0 0;
+    --card: 0.11 0 0;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.14 0 0;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.53 0.245 27.325;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.97 0 0;
+    --muted: 0.16 0 0;
+    --muted-foreground: 0.6 0 0;
+    --accent: 0.53 0.245 27.325;
+    --accent-foreground: 0.985 0 0;
+    --destructive: 0.53 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.53 0.245 27.325;
+    --chart-1: 0.53 0.245 27.325;
+    --chart-2: 0.7 0.17 55;
+    --chart-3: 0.55 0.18 200;
+    --chart-4: 0.65 0.22 264;
+    --chart-5: 0.6 0.2 140;
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.53 0.245 27.325;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.16 0 0;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.53 0.245 27.325;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .text-f1-red {
+    color: oklch(0.53 0.245 27.325);
+  }
+
+  .bg-f1-red {
+    background-color: oklch(0.53 0.245 27.325);
+  }
+
+  .border-f1-red {
+    border-color: oklch(0.53 0.245 27.325);
+  }
+
+  .speed-lines {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      oklch(1 0 0 / 0.02) 2px,
+      oklch(1 0 0 / 0.02) 4px
+    );
+  }
+
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s
+      ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px oklch(0.53 0.245 27.325 / 0.25);
+  }
+
+  .checkered-accent {
+    background-image: repeating-conic-gradient(
+      oklch(1 0 0 / 0.06) 0% 25%,
+      transparent 0% 50%
+    );
+    background-size: 8px 8px;
+  }
+}
